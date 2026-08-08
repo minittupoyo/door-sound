@@ -1,0 +1,14 @@
+[Unit]
+Description=DoorSound Service
+After=sound.target network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/door-sound
+ExecStart=%h/door-sound/start.sh
+Restart=on-failure
+RestartSec=5s
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target
